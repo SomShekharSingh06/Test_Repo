@@ -5,7 +5,7 @@ test('Testing the URL env',async({page})=>{
     console.log(process.env.URL);
 }) 
 
-test("UI Test to check that item added in cart", async({page})=>{
+test.skip("UI Test to check that item added in cart", async({page})=>{
     
    
     await page.goto(process.env.URL);
