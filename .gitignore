@@ -1,0 +1,12 @@
+node_modules/
+/.vscode/
+/test-data/
+/Revision/
+/test-results/
+/out/
+/e2e/
+/playwright/.cache/
+/playwright/.auth/
+/ts-config.json/
+
+
