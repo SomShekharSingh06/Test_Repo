@@ -8,5 +8,8 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 /ts-config.json/
+/env/
 
-
+# Playwright
+/playwright-report/
+/blob-report/
