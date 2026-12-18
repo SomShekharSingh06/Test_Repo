@@ -10,3 +10,6 @@ node_modules/
 /ts-config.json/
 /env/
 
+# Playwright
+/playwright-report/
+/blob-report/
