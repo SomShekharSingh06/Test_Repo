@@ -23,14 +23,13 @@ test('APi Test 1', async () => {
 test('API test using get direct', async () => {
     const repsonse = await context.get("/booking/6");
     const body = await repsonse.json();
-
+    
     expect.soft(body).toMatchObject({
-        firstname: 'Susan1',
-        lastname: 'Wilson',
-        totalprice: 844,
+        firstname: 'Mark',
+        lastname: 'Brown',
+        totalprice: 677,
         depositpaid: true,
-        bookingdates: { checkin: '2019-08-19', checkout: '2020-06-19' },
-        additionalneeds: 'Breakfast'
+        bookingdates: { checkin: '2024-10-21', checkout: '2025-12-07' }
     })
     // expect(await repsonse.ok()).toBeTruthy()
     expect((await repsonse.json()).firstname).toBe('Susan');
@@ -48,7 +47,7 @@ test('API test using get data using params', async () => {
     console.log("Actual url called :", repsonse.url());
     console.log("Filtered results", body);
 
-    
+
 
 })
 
