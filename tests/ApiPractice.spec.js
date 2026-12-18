@@ -5,7 +5,7 @@ test('Lets test our knowledge', async ({ request }) => {
     const body = await response.json();
 
     const devices = body.Items;
-    console.log(`Total number of devices found there are ${devices.length}`);
+    // console.log(`Total number of devices found there are ${devices.length}`);
 
     const targetDevice = devices.find(item => item.title === 'Samsung galaxy s6')
     expect(targetDevice).toBeDefined();
