@@ -23,16 +23,17 @@ test('APi Test 1', async () => {
 test('API test using get direct', async () => {
     const repsonse = await context.get("/booking/6");
     const body = await repsonse.json();
-    
+
     expect.soft(body).toMatchObject({
-        firstname: 'Mark',
-        lastname: 'Brown',
-        totalprice: 677,
-        depositpaid: true,
-        bookingdates: { checkin: '2024-10-21', checkout: '2025-12-07' }
+        firstname: 'Mary',
+        lastname: 'Jones',
+        totalprice: 469,
+        depositpaid: false,
+        bookingdates: { checkin: '2016-06-15', checkout: '2026-01-04' },
+        additionalneeds: 'Breakfast'
     })
     // expect(await repsonse.ok()).toBeTruthy()
-    expect((await repsonse.json()).firstname).toBe('Susan');
+    expect((await repsonse.json()).firstname).toBe('Mary');
 
 });
 
