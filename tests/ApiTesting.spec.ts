@@ -1,54 +1,29 @@
-import { test, expect, request, APIRequestContext } from '@playwright/test';
+import { test, expect, APIRequestContext } from '@playwright/test';
 
 let context: APIRequestContext;
+let bookingId: number;
 
-test.beforeAll('Defining context for all API calls ', async () => {
-    context = await request.newContext({
-        baseURL: "https://restful-booker.herokuapp.com",
-        extraHTTPHeaders: {
-            Accept: 'application/json'
-        }
-    })
-})
-
-test.afterAll(async () => {
-    await context.dispose();
+test.beforeAll(async ({ playwright }) => {           // 🎯 worker-scoped fixture
+  context = await playwright.request.newContext({
+    baseURL: 'https://restful-booker.herokuapp.com',
+    extraHTTPHeaders: { Accept: 'application/json' },
+  });
+  // 🎯 OUR data, OUR id — immune to strangers
+  const res = await context.post('/booking', {
+    data: {
+      firstname: 'Som', lastname: 'Singh', totalprice: 111, depositpaid: true,
+      bookingdates: { checkin: '2026-01-01', checkout: '2026-01-02' },
+      additionalneeds: 'Breakfast',
+    },
+  });
+  bookingId = (await res.json()).bookingid;
 });
 
-test('APi Test 1', async () => {
-    const repsonse = await context.get('/booking/6');
-    console.log(await repsonse.json())
-})
+test.afterAll(async () => { await context.dispose(); });  // 🎯 no memory leak
 
-test('API test using get direct', async () => {
-    const repsonse = await context.get("/booking/6");
-    const body = await repsonse.json();
-
-    expect.soft(body).toMatchObject({
-        firstname: 'Susan1',
-        lastname: 'Wilson',
-        totalprice: 844,
-        depositpaid: true,
-        bookingdates: { checkin: '2019-08-19', checkout: '2020-06-19' },
-        additionalneeds: 'Breakfast'
-    })
-    // expect(await repsonse.ok()).toBeTruthy()
-    expect((await repsonse.json()).firstname).toBe('Susan');
-
+test('get our own booking', async () => {
+  const res = await context.get(`/booking/${bookingId}`);
+  expect(res.status()).toBe(200);
+  expect(await res.json()).toMatchObject({ firstname: 'Som', lastname: 'Singh', totalprice: 111 });
+  console.log('All tests passed');
 });
-
-test('API test using get data using params', async () => {
-    const repsonse = await context.get("/booking", {
-        params: {
-            firstname: "John",
-            lastname: "Smith"
-        }
-    });
-    const body = await repsonse.json()
-    console.log("Actual url called :", repsonse.url());
-    console.log("Filtered results", body);
-
-    
-
-})
-
