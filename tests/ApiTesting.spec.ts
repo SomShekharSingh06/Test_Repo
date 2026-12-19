@@ -25,4 +25,5 @@ test('get our own booking', async () => {
   const res = await context.get(`/booking/${bookingId}`);
   expect(res.status()).toBe(200);
   expect(await res.json()).toMatchObject({ firstname: 'Som', lastname: 'Singh', totalprice: 111 });
+  console.log('All tests passed');
 });
